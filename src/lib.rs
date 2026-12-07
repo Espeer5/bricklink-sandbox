@@ -1,10 +1,13 @@
 //! An intentionally limited, stateful BrickLink Store API simulator.
 //! Each call to [`app`] or [`app_from_fixture`] creates an independent store.
 
+mod auth;
+mod catalog;
 mod fixture;
 mod orders;
+mod validation;
 mod wire;
-pub use fixture::{FixtureError, app_from_fixture};
+pub use fixture::{FixtureError, app_configured, app_from_fixture};
 
 use axum::{
     Json, Router,
@@ -116,10 +119,91 @@ struct InventoryInput {
     is_stock_room: bool,
     #[serde(default = "default_room")]
     stock_room_id: String,
+    // Sale terms from the "Create store inventory" field list. Stored and returned;
+    // see docs/compatibility.md for what the simulator does and does not act on.
+    #[serde(
+        default,
+        deserialize_with = "present",
+        skip_serializing_if = "Option::is_none"
+    )]
+    completeness: Option<String>,
+    #[serde(default = "default_bulk")]
+    bulk: i64,
+    #[serde(default)]
+    is_retain: bool,
+    #[serde(default = "zero_price")]
+    my_cost: String,
+    #[serde(default)]
+    sale_rate: i64,
+    #[serde(default)]
+    tier_quantity1: i64,
+    #[serde(default = "zero_price")]
+    tier_price1: String,
+    #[serde(default)]
+    tier_quantity2: i64,
+    #[serde(default = "zero_price")]
+    tier_price2: String,
+    #[serde(default)]
+    tier_quantity3: i64,
+    #[serde(default = "zero_price")]
+    tier_price3: String,
 }
 
 fn default_room() -> String {
     "A".into()
+}
+
+fn default_bulk() -> i64 {
+    1
+}
+
+fn zero_price() -> String {
+    "0.0000".into()
+}
+
+/// An optional field that, when sent, must hold a value: null is rejected like other create fields.
+fn present<'de, D: serde::Deserializer<'de>>(deserializer: D) -> Result<Option<String>, D::Error> {
+    String::deserialize(deserializer).map(Some)
+}
+
+impl InventoryInput {
+    /// Checks the sale terms, naming the offending field. Ranges are simulator policy.
+    fn check_terms(&self) -> Result<(), (&'static str, String)> {
+        match self.completeness.as_deref() {
+            None if self.item.kind == "SET" => {
+                return Err((
+                    "completeness",
+                    "completeness (C, B or S) is required when item.type is SET".into(),
+                ));
+            }
+            Some(value) if !["C", "B", "S"].contains(&value) => {
+                return Err(("completeness", "completeness must be C, B or S".into()));
+            }
+            _ => {}
+        }
+        if !(1..=1_000_000_000).contains(&self.bulk) {
+            return Err(("bulk", "bulk must be 1..1000000000".into()));
+        }
+        if !(0..100).contains(&self.sale_rate) {
+            return Err(("sale_rate", "sale_rate must be 0..99".into()));
+        }
+        for (field, value) in [
+            ("tier_quantity1", self.tier_quantity1),
+            ("tier_quantity2", self.tier_quantity2),
+            ("tier_quantity3", self.tier_quantity3),
+        ] {
+            quantity(value).map_err(|_| (field, format!("{field} must be 0..1000000000")))?;
+        }
+        for (field, value) in [
+            ("my_cost", &self.my_cost),
+            ("tier_price1", &self.tier_price1),
+            ("tier_price2", &self.tier_price2),
+            ("tier_price3", &self.tier_price3),
+        ] {
+            price(value).map_err(|e| (field, format!("{field}: {}", e.2)))?;
+        }
+        Ok(())
+    }
 }
 
 #[derive(Clone, Serialize)]
@@ -156,6 +240,7 @@ struct OrderLine {
 
 #[derive(Clone)]
 struct Store {
+    catalog: catalog::Catalog,
     clock: fixture::Clock,
     inventories: BTreeMap<u64, Inventory>,
     orders: BTreeMap<u64, Value>,
@@ -168,6 +253,7 @@ struct Store {
 impl Store {
     fn seeded() -> Self {
         let mut store = Self {
+            catalog: catalog::Catalog::default(),
             clock: fixture::Clock::System,
             inventories: BTreeMap::new(),
             orders: BTreeMap::new(),
@@ -191,6 +277,17 @@ impl Store {
             serde_json::from_value(body).map_err(|e| invalid(e.to_string()))?;
         quantity(input.quantity)?;
         input.unit_price = price(&input.unit_price)?;
+        input
+            .check_terms()
+            .map_err(|(_, message)| invalid(message))?;
+        for value in [
+            &mut input.my_cost,
+            &mut input.tier_price1,
+            &mut input.tier_price2,
+            &mut input.tier_price3,
+        ] {
+            *value = price(value)?;
+        }
         if input.item.no.is_empty()
             || ![
                 "PART",
@@ -214,6 +311,7 @@ impl Store {
                 "new_or_used must be N/U; stock_room_id must be A/B/C",
             ));
         }
+        self.catalog.check_inventory(&input)?;
         let next_id = self
             .next_inventory
             .checked_add(1)
@@ -373,6 +471,14 @@ impl Store {
             .and_then(|p| p.strip_prefix('/'))
             .ok_or_else(missing)?;
         let parts: Vec<_> = route.trim_end_matches('/').split('/').collect();
+        if method == "GET"
+            && matches!(
+                parts.first(),
+                Some(&"items" | &"colors" | &"categories" | &"item_mapping")
+            )
+        {
+            return self.catalog.dispatch(&parts, query);
+        }
         match (method, parts.as_slice()) {
             ("POST", ["inventories"]) => self.create_inventory(body),
             ("GET", ["inventories"]) => {
@@ -488,28 +594,21 @@ impl Store {
     }
 }
 
+fn response(result: ApiResult) -> Response {
+    match result {
+        Ok((StatusCode::NO_CONTENT, _)) => StatusCode::NO_CONTENT.into_response(),
+        Ok((code, data)) => (code,Json(json!({"meta":{"code":code.as_u16(),"message":if code==StatusCode::CREATED{"OK_CREATED"}else{"OK"},"description":""},"data":data}))).into_response(),
+        Err(error)=>error.into_response(),
+    }
+}
 async fn handle(State(store): State<SharedStore>, request: Request) -> Response {
     match execute(store, request).await {
-        Ok((StatusCode::NO_CONTENT, _)) => StatusCode::NO_CONTENT.into_response(),
-        Ok((code, data)) => (
-            code,
-            Json(json!({"meta": {"code": code.as_u16(),
-            "message": if code == StatusCode::CREATED { "OK_CREATED" } else { "OK" },
-            "description": ""}, "data": data})),
-        )
-            .into_response(),
+        Ok(response) => response,
         Err(error) => error.into_response(),
     }
 }
-
-async fn execute(store: SharedStore, request: Request) -> ApiResult {
+async fn execute(store: SharedStore, request: Request) -> Result<Response, ApiError> {
     let (parts, body) = request.into_parts();
-    wire::check_method(parts.method.as_str(), parts.uri.path())?;
-    let query = url::form_urlencoded::parse(parts.uri.query().unwrap_or("").as_bytes())
-        .into_owned()
-        // Authentication is ignored in permissive mode, in either documented location.
-        .filter(|(key, _)| key != "Authorization")
-        .collect();
     let bytes = to_bytes(body, 1024 * 1024).await.map_err(|_| {
         ApiError(
             StatusCode::BAD_REQUEST,
@@ -517,6 +616,14 @@ async fn execute(store: SharedStore, request: Request) -> ApiResult {
             "Body exceeds 1 MiB or cannot be read".into(),
         )
     })?;
+    if parts.uri.path().starts_with(&format!("{BASE}/")) {
+        store.lock().await.authenticate(&parts, &bytes)?;
+    }
+    wire::check_method(parts.method.as_str(), parts.uri.path())?;
+    let query = url::form_urlencoded::parse(parts.uri.query().unwrap_or("").as_bytes())
+        .into_owned()
+        .filter(|(key, _)| key != "Authorization")
+        .collect();
     let body = wire::decode_body(
         &bytes,
         parts
@@ -524,10 +631,31 @@ async fn execute(store: SharedStore, request: Request) -> ApiResult {
             .get("content-type")
             .and_then(|v| v.to_str().ok()),
     )?;
-    store
+    let fault = store
         .lock()
         .await
-        .dispatch(parts.method.as_str(), parts.uri.path(), &query, body)
+        .validation
+        .select(parts.method.as_str(), parts.uri.path());
+    if let Some(rule) = fault.as_ref().filter(|r| r.phase == "before") {
+        store.lock().await.validation.event(rule, false);
+        if let Some(response) = validation::effect(rule).await {
+            return Ok(response);
+        }
+    }
+    let result = store
+        .lock()
+        .await
+        .dispatch(parts.method.as_str(), parts.uri.path(), &query, body);
+    if let Some(rule) = fault.as_ref().filter(|r| r.phase == "after") {
+        let succeeded = result.is_ok();
+        store.lock().await.validation.event(rule, succeeded);
+        if succeeded {
+            if let Some(response) = validation::effect(rule).await {
+                return Ok(response);
+            }
+        }
+    }
+    Ok(response(result))
 }
 
 /// Build a router with isolated, seeded, in-memory state.

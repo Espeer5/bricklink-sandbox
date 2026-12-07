@@ -304,3 +304,175 @@ async fn stockroom_inventory_is_not_purchasable() {
     .1;
     assert_eq!(lots["data"][0]["quantity"], 5);
 }
+
+fn lot(extra: Value) -> Value {
+    let mut body = json!({"item": {"no": "3002", "type": "PART"}, "color_id": 1,
+        "quantity": 5, "unit_price": "0.2", "new_or_used": "U"});
+    body.as_object_mut()
+        .unwrap()
+        .extend(extra.as_object().unwrap().clone());
+    body
+}
+
+#[tokio::test]
+async fn create_accepts_every_documented_field_and_returns_it() {
+    let app = app();
+    let path = format!("{BASE}/inventories");
+    // The body a client sends when it fills in the whole documented list with "no terms" values.
+    let (code, created) = call(
+        &app,
+        "POST",
+        &path,
+        lot(
+            json!({"description": "", "remarks": "BIN-B02", "bulk": 1, "is_retain": false,
+            "is_stock_room": false, "my_cost": "0.0000", "sale_rate": 0,
+            "tier_quantity1": 0, "tier_price1": "0.0000", "tier_quantity2": 0,
+            "tier_price2": "0.0000", "tier_quantity3": 0, "tier_price3": "0.0000"}),
+        ),
+    )
+    .await;
+    assert_eq!(code, 201, "{created}");
+    assert_eq!(created["data"]["inventory_id"], 1001);
+    assert_eq!(created["data"]["remarks"], "BIN-B02");
+    assert_eq!(created["data"]["bulk"], 1);
+    assert!(created["data"].get("completeness").is_none());
+
+    let (code, created) = call(
+        &app,
+        "POST",
+        &path,
+        lot(
+            json!({"bulk": 10, "is_retain": true, "my_cost": "0.031", "sale_rate": 20,
+            "tier_quantity1": 10, "tier_price1": "0.19", "tier_quantity2": 50,
+            "tier_price2": "0.18", "tier_quantity3": 100, "tier_price3": "0.17"}),
+        ),
+    )
+    .await;
+    assert_eq!(code, 201, "{created}");
+    let stored = call(&app, "GET", &format!("{path}/1002"), Value::Null)
+        .await
+        .1;
+    assert_eq!(stored["data"], created["data"]);
+    for (field, value) in [
+        ("bulk", json!(10)),
+        ("is_retain", json!(true)),
+        ("my_cost", json!("0.0310")),
+        ("sale_rate", json!(20)),
+        ("tier_quantity1", json!(10)),
+        ("tier_price1", json!("0.1900")),
+        ("tier_quantity2", json!(50)),
+        ("tier_price2", json!("0.1800")),
+        ("tier_quantity3", json!(100)),
+        ("tier_price3", json!("0.1700")),
+    ] {
+        assert_eq!(stored["data"][field], value, "{field}");
+    }
+    // Stored terms are not applied: the unit price and a later update are unchanged by them.
+    assert_eq!(stored["data"]["unit_price"], "0.2000");
+    let updated = call(
+        &app,
+        "PUT",
+        &format!("{path}/1002"),
+        json!({"quantity": "+1"}),
+    )
+    .await
+    .1;
+    assert_eq!(updated["data"]["quantity"], 6);
+    assert_eq!(updated["data"]["bulk"], 10);
+}
+
+#[tokio::test]
+async fn omitted_sale_terms_take_local_defaults() {
+    let app = app();
+    let (code, created) = call(&app, "POST", &format!("{BASE}/inventories"), lot(json!({}))).await;
+    assert_eq!(code, 201);
+    for (field, value) in [
+        ("bulk", json!(1)),
+        ("is_retain", json!(false)),
+        ("my_cost", json!("0.0000")),
+        ("sale_rate", json!(0)),
+        ("tier_quantity3", json!(0)),
+        ("tier_price3", json!("0.0000")),
+    ] {
+        assert_eq!(created["data"][field], value, "{field}");
+    }
+    // The seeded lot carries the same defaults.
+    let seeded = call(
+        &app,
+        "GET",
+        &format!("{BASE}/inventories/1000"),
+        Value::Null,
+    )
+    .await
+    .1;
+    assert_eq!(seeded["data"]["bulk"], 1);
+}
+
+#[tokio::test]
+async fn set_requires_completeness() {
+    let app = app();
+    let path = format!("{BASE}/inventories");
+    let set = |extra: Value| {
+        let mut body = lot(extra);
+        body["item"] = json!({"no": "7784-1", "type": "SET"});
+        body["color_id"] = json!(0);
+        body
+    };
+    let (code, refused) = call(&app, "POST", &path, set(json!({}))).await;
+    assert_eq!(code, 400);
+    assert_eq!(refused["meta"]["message"], "PARAMETER_MISSING_OR_INVALID");
+    assert!(
+        refused["meta"]["description"]
+            .as_str()
+            .unwrap()
+            .contains("completeness")
+    );
+    for value in ["C", "B", "S"] {
+        let (code, created) = call(&app, "POST", &path, set(json!({"completeness": value}))).await;
+        assert_eq!(code, 201, "{value}");
+        assert_eq!(created["data"]["completeness"], value);
+    }
+    for value in [json!("X"), json!("c"), json!(""), json!(1), Value::Null] {
+        let (code, _) = call(&app, "POST", &path, set(json!({"completeness": value}))).await;
+        assert_eq!(code, 400, "{value}");
+    }
+    // Three sets were created; no rejected request left a lot behind.
+    let lots = call(&app, "GET", &format!("{path}?item_type=SET"), Value::Null)
+        .await
+        .1;
+    assert_eq!(lots["data"].as_array().unwrap().len(), 3);
+}
+
+#[tokio::test]
+async fn invalid_sale_terms_are_rejected_without_creating_a_lot() {
+    let app = app();
+    let path = format!("{BASE}/inventories");
+    for extra in [
+        json!({"bulk": 0}),
+        json!({"bulk": -1}),
+        json!({"bulk": "1"}),
+        json!({"bulk": 1.5}),
+        json!({"bulk": null}),
+        json!({"is_retain": "false"}),
+        json!({"is_retain": 0}),
+        json!({"my_cost": 0}),
+        json!({"my_cost": "-0.01"}),
+        json!({"my_cost": "abc"}),
+        json!({"sale_rate": 100}),
+        json!({"sale_rate": -1}),
+        json!({"sale_rate": "0"}),
+        json!({"tier_quantity1": -1}),
+        json!({"tier_quantity2": "0"}),
+        json!({"tier_price1": 0.19}),
+        json!({"tier_price3": "1e3x"}),
+        json!({"completeness": "X"}),
+        json!({"bind_id": 1}),
+        json!({"tier_quantity4": 0}),
+    ] {
+        let (code, body) = call(&app, "POST", &path, lot(extra.clone())).await;
+        assert_eq!(code, 400, "{extra}");
+        assert_eq!(body["meta"]["message"], "PARAMETER_MISSING_OR_INVALID");
+    }
+    let lots = call(&app, "GET", &path, Value::Null).await.1;
+    assert_eq!(lots["data"].as_array().unwrap().len(), 1);
+}
