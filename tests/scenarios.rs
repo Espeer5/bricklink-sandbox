@@ -224,6 +224,21 @@ fn invalid_fields_have_actionable_paths() {
             json!("many"),
             "$.steps[3].inventory.quantity",
         ),
+        (
+            "/inventories/0/inventory/bulk",
+            json!(0),
+            "$.inventories[0].inventory.bulk",
+        ),
+        (
+            "/inventories/0/inventory/tier_price1",
+            json!("cheap"),
+            "$.inventories[0].inventory.tier_price1",
+        ),
+        (
+            "/steps/3/inventory/sale_rate",
+            json!(100),
+            "$.steps[3].inventory.sale_rate",
+        ),
         ("/clock/now", json!(42), "$.clock.now"),
         ("/version", json!(2), "$.version"),
         ("/clock/now", json!("tomorrow"), "$.clock.now"),

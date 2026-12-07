@@ -39,7 +39,17 @@
                 "is_stock_room": false,
                 "stock_room_id": "A",
                 "inventory_id": 1000,
-                "date_created": "2026-01-01T12:00:00.000Z"
+                "date_created": "2026-01-01T12:00:00.000Z",
+                "bulk": 1,
+                "is_retain": false,
+                "my_cost": "0.0000",
+                "sale_rate": 0,
+                "tier_quantity1": 0,
+                "tier_price1": "0.0000",
+                "tier_quantity2": 0,
+                "tier_price2": "0.0000",
+                "tier_quantity3": 0,
+                "tier_price3": "0.0000"
               },
               {
                 "item": {
@@ -57,7 +67,17 @@
                 "is_stock_room": false,
                 "stock_room_id": "A",
                 "inventory_id": 1001,
-                "date_created": "2026-01-01T12:00:00.000Z"
+                "date_created": "2026-01-01T12:00:00.000Z",
+                "bulk": 1,
+                "is_retain": false,
+                "my_cost": "0.0000",
+                "sale_rate": 0,
+                "tier_quantity1": 0,
+                "tier_price1": "0.0000",
+                "tier_quantity2": 0,
+                "tier_price2": "0.0000",
+                "tier_quantity3": 0,
+                "tier_price3": "0.0000"
               },
               {
                 "item": {
@@ -75,7 +95,17 @@
                 "is_stock_room": false,
                 "stock_room_id": "A",
                 "inventory_id": 1002,
-                "date_created": "2026-01-01T12:00:00.000Z"
+                "date_created": "2026-01-01T12:00:00.000Z",
+                "bulk": 1,
+                "is_retain": false,
+                "my_cost": "0.0000",
+                "sale_rate": 0,
+                "tier_quantity1": 0,
+                "tier_price1": "0.0000",
+                "tier_quantity2": 0,
+                "tier_price2": "0.0000",
+                "tier_quantity3": 0,
+                "tier_price3": "0.0000"
               },
               {
                 "item": {
@@ -93,7 +123,17 @@
                 "stock_room_id": "A",
                 "description": "",
                 "inventory_id": 1003,
-                "date_created": "2026-01-01T12:00:00.000Z"
+                "date_created": "2026-01-01T12:00:00.000Z",
+                "bulk": 1,
+                "is_retain": false,
+                "my_cost": "0.0000",
+                "sale_rate": 0,
+                "tier_quantity1": 0,
+                "tier_price1": "0.0000",
+                "tier_quantity2": 0,
+                "tier_price2": "0.0000",
+                "tier_quantity3": 0,
+                "tier_price3": "0.0000"
               },
               {
                 "item": {
@@ -111,7 +151,17 @@
                 "stock_room_id": "B",
                 "description": "",
                 "inventory_id": 1004,
-                "date_created": "2026-01-01T12:00:00.000Z"
+                "date_created": "2026-01-01T12:00:00.000Z",
+                "bulk": 1,
+                "is_retain": false,
+                "my_cost": "0.0000",
+                "sale_rate": 0,
+                "tier_quantity1": 0,
+                "tier_price1": "0.0000",
+                "tier_quantity2": 0,
+                "tier_price2": "0.0000",
+                "tier_quantity3": 0,
+                "tier_price3": "0.0000"
               },
               {
                 "item": {
@@ -129,7 +179,17 @@
                 "stock_room_id": "C",
                 "description": "",
                 "inventory_id": 1005,
-                "date_created": "2026-01-01T12:00:00.000Z"
+                "date_created": "2026-01-01T12:00:00.000Z",
+                "bulk": 1,
+                "is_retain": false,
+                "my_cost": "0.0000",
+                "sale_rate": 0,
+                "tier_quantity1": 0,
+                "tier_price1": "0.0000",
+                "tier_quantity2": 0,
+                "tier_price2": "0.0000",
+                "tier_quantity3": 0,
+                "tier_price3": "0.0000"
               }
             ]
           }
@@ -173,7 +233,17 @@
               "is_stock_room": false,
               "stock_room_id": "A",
               "inventory_id": 1000,
-              "date_created": "2026-01-01T12:00:00.000Z"
+              "date_created": "2026-01-01T12:00:00.000Z",
+              "bulk": 1,
+              "is_retain": false,
+              "my_cost": "0.0000",
+              "sale_rate": 0,
+              "tier_quantity1": 0,
+              "tier_price1": "0.0000",
+              "tier_quantity2": 0,
+              "tier_price2": "0.0000",
+              "tier_quantity3": 0,
+              "tier_price3": "0.0000"
             }
           }
         }
@@ -216,7 +286,17 @@
               "is_stock_room": false,
               "stock_room_id": "A",
               "inventory_id": 1006,
-              "date_created": "2026-01-01T12:00:00.000Z"
+              "date_created": "2026-01-01T12:00:00.000Z",
+              "bulk": 1,
+              "is_retain": false,
+              "my_cost": "0.0000",
+              "sale_rate": 0,
+              "tier_quantity1": 0,
+              "tier_price1": "0.0000",
+              "tier_quantity2": 0,
+              "tier_price2": "0.0000",
+              "tier_quantity3": 0,
+              "tier_price3": "0.0000"
             }
           }
         }
@@ -253,6 +333,123 @@
               "quantity": 2,
               "unit_price": "0.2000",
               "new_or_used": "U",
+              "description": "",
+              "remarks": "",
+              "is_stock_room": false,
+              "stock_room_id": "A",
+              "inventory_id": 1006,
+              "date_created": "2026-01-01T12:00:00.000Z",
+              "bulk": 1,
+              "is_retain": false,
+              "my_cost": "0.0000",
+              "sale_rate": 0,
+              "tier_quantity1": 0,
+              "tier_price1": "0.0000",
+              "tier_quantity2": 0,
+              "tier_price2": "0.0000",
+              "tier_quantity3": 0,
+              "tier_price3": "0.0000"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "inventory-create-sale-terms",
+      "sources": [
+        "create-inventory",
+        "resource-representations-inventory"
+      ],
+      "basis": "documented-shape-with-synthetic-values",
+      "note": "Every field on the create page's list is accepted, stored and returned. Stored terms do not change simulated order prices; ranges are simulator policy.",
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/api/store/v1/inventories",
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\"item\": {\"no\": \"3003\", \"type\": \"PART\"}, \"color_id\": 0, \"quantity\": 2, \"unit_price\": \"0.20\", \"new_or_used\": \"U\", \"description\": \"\", \"remarks\": \"BIN-C03\", \"bulk\": 5, \"is_retain\": true, \"is_stock_room\": false, \"my_cost\": \"0.05\", \"sale_rate\": 10, \"tier_quantity1\": 10, \"tier_price1\": \"0.19\", \"tier_quantity2\": 20, \"tier_price2\": \"0.18\", \"tier_quantity3\": 50, \"tier_price3\": \"0.15\"}"
+          },
+          "expect": {
+            "status": 201,
+            "meta_message": "OK_CREATED",
+            "data": {
+              "item": {
+                "no": "3003",
+                "type": "PART",
+                "name": "",
+                "category_id": 0
+              },
+              "color_id": 0,
+              "quantity": 2,
+              "unit_price": "0.2000",
+              "new_or_used": "U",
+              "description": "",
+              "remarks": "BIN-C03",
+              "bulk": 5,
+              "is_retain": true,
+              "is_stock_room": false,
+              "my_cost": "0.0500",
+              "sale_rate": 10,
+              "tier_quantity1": 10,
+              "tier_price1": "0.1900",
+              "tier_quantity2": 20,
+              "tier_price2": "0.1800",
+              "tier_quantity3": 50,
+              "tier_price3": "0.1500",
+              "stock_room_id": "A",
+              "inventory_id": 1006,
+              "date_created": "2026-01-01T12:00:00.000Z"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "inventory-create-set-completeness",
+      "sources": [
+        "create-inventory",
+        "resource-representations-inventory"
+      ],
+      "basis": "documented-shape-with-synthetic-values",
+      "note": "The create page lists completeness for a SET; requiring it is the simulator's reading. Returning it on the created resource follows the inventory resource table.",
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/api/store/v1/inventories",
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\"item\": {\"no\": \"7784-1\", \"type\": \"SET\"}, \"color_id\": 0, \"quantity\": 1, \"unit_price\": \"49.99\", \"new_or_used\": \"N\", \"completeness\": \"S\"}"
+          },
+          "expect": {
+            "status": 201,
+            "meta_message": "OK_CREATED",
+            "data": {
+              "bulk": 1,
+              "is_retain": false,
+              "my_cost": "0.0000",
+              "sale_rate": 0,
+              "tier_quantity1": 0,
+              "tier_price1": "0.0000",
+              "tier_quantity2": 0,
+              "tier_price2": "0.0000",
+              "tier_quantity3": 0,
+              "tier_price3": "0.0000",
+              "item": {
+                "no": "7784-1",
+                "type": "SET",
+                "name": "",
+                "category_id": 0
+              },
+              "color_id": 0,
+              "quantity": 1,
+              "unit_price": "49.9900",
+              "new_or_used": "N",
+              "completeness": "S",
               "description": "",
               "remarks": "",
               "is_stock_room": false,
@@ -300,7 +497,17 @@
               "is_stock_room": false,
               "stock_room_id": "A",
               "inventory_id": 1000,
-              "date_created": "2026-01-01T12:00:00.000Z"
+              "date_created": "2026-01-01T12:00:00.000Z",
+              "bulk": 1,
+              "is_retain": false,
+              "my_cost": "0.0000",
+              "sale_rate": 0,
+              "tier_quantity1": 0,
+              "tier_price1": "0.0000",
+              "tier_quantity2": 0,
+              "tier_price2": "0.0000",
+              "tier_quantity3": 0,
+              "tier_price3": "0.0000"
             }
           }
         },
@@ -332,7 +539,17 @@
               "is_stock_room": false,
               "stock_room_id": "A",
               "inventory_id": 1000,
-              "date_created": "2026-01-01T12:00:00.000Z"
+              "date_created": "2026-01-01T12:00:00.000Z",
+              "bulk": 1,
+              "is_retain": false,
+              "my_cost": "0.0000",
+              "sale_rate": 0,
+              "tier_quantity1": 0,
+              "tier_price1": "0.0000",
+              "tier_quantity2": 0,
+              "tier_price2": "0.0000",
+              "tier_quantity3": 0,
+              "tier_price3": "0.0000"
             }
           }
         }
@@ -417,7 +634,17 @@
                 "is_stock_room": false,
                 "stock_room_id": "A",
                 "inventory_id": 1000,
-                "date_created": "2026-01-01T12:00:00.000Z"
+                "date_created": "2026-01-01T12:00:00.000Z",
+                "bulk": 1,
+                "is_retain": false,
+                "my_cost": "0.0000",
+                "sale_rate": 0,
+                "tier_quantity1": 0,
+                "tier_price1": "0.0000",
+                "tier_quantity2": 0,
+                "tier_price2": "0.0000",
+                "tier_quantity3": 0,
+                "tier_price3": "0.0000"
               },
               {
                 "item": {
@@ -435,7 +662,17 @@
                 "is_stock_room": false,
                 "stock_room_id": "A",
                 "inventory_id": 1001,
-                "date_created": "2026-01-01T12:00:00.000Z"
+                "date_created": "2026-01-01T12:00:00.000Z",
+                "bulk": 1,
+                "is_retain": false,
+                "my_cost": "0.0000",
+                "sale_rate": 0,
+                "tier_quantity1": 0,
+                "tier_price1": "0.0000",
+                "tier_quantity2": 0,
+                "tier_price2": "0.0000",
+                "tier_quantity3": 0,
+                "tier_price3": "0.0000"
               },
               {
                 "item": {
@@ -453,7 +690,17 @@
                 "is_stock_room": false,
                 "stock_room_id": "A",
                 "inventory_id": 1002,
-                "date_created": "2026-01-01T12:00:00.000Z"
+                "date_created": "2026-01-01T12:00:00.000Z",
+                "bulk": 1,
+                "is_retain": false,
+                "my_cost": "0.0000",
+                "sale_rate": 0,
+                "tier_quantity1": 0,
+                "tier_price1": "0.0000",
+                "tier_quantity2": 0,
+                "tier_price2": "0.0000",
+                "tier_quantity3": 0,
+                "tier_price3": "0.0000"
               },
               {
                 "item": {
@@ -471,7 +718,17 @@
                 "stock_room_id": "A",
                 "description": "",
                 "inventory_id": 1003,
-                "date_created": "2026-01-01T12:00:00.000Z"
+                "date_created": "2026-01-01T12:00:00.000Z",
+                "bulk": 1,
+                "is_retain": false,
+                "my_cost": "0.0000",
+                "sale_rate": 0,
+                "tier_quantity1": 0,
+                "tier_price1": "0.0000",
+                "tier_quantity2": 0,
+                "tier_price2": "0.0000",
+                "tier_quantity3": 0,
+                "tier_price3": "0.0000"
               },
               {
                 "item": {
@@ -489,7 +746,17 @@
                 "stock_room_id": "B",
                 "description": "",
                 "inventory_id": 1004,
-                "date_created": "2026-01-01T12:00:00.000Z"
+                "date_created": "2026-01-01T12:00:00.000Z",
+                "bulk": 1,
+                "is_retain": false,
+                "my_cost": "0.0000",
+                "sale_rate": 0,
+                "tier_quantity1": 0,
+                "tier_price1": "0.0000",
+                "tier_quantity2": 0,
+                "tier_price2": "0.0000",
+                "tier_quantity3": 0,
+                "tier_price3": "0.0000"
               },
               {
                 "item": {
@@ -507,7 +774,17 @@
                 "stock_room_id": "C",
                 "description": "",
                 "inventory_id": 1005,
-                "date_created": "2026-01-01T12:00:00.000Z"
+                "date_created": "2026-01-01T12:00:00.000Z",
+                "bulk": 1,
+                "is_retain": false,
+                "my_cost": "0.0000",
+                "sale_rate": 0,
+                "tier_quantity1": 0,
+                "tier_price1": "0.0000",
+                "tier_quantity2": 0,
+                "tier_price2": "0.0000",
+                "tier_quantity3": 0,
+                "tier_price3": "0.0000"
               }
             ]
           }
@@ -576,7 +853,17 @@
                 "is_stock_room": false,
                 "stock_room_id": "A",
                 "inventory_id": 1001,
-                "date_created": "2026-01-01T12:00:00.000Z"
+                "date_created": "2026-01-01T12:00:00.000Z",
+                "bulk": 1,
+                "is_retain": false,
+                "my_cost": "0.0000",
+                "sale_rate": 0,
+                "tier_quantity1": 0,
+                "tier_price1": "0.0000",
+                "tier_quantity2": 0,
+                "tier_price2": "0.0000",
+                "tier_quantity3": 0,
+                "tier_price3": "0.0000"
               },
               {
                 "item": {
@@ -594,7 +881,17 @@
                 "is_stock_room": false,
                 "stock_room_id": "A",
                 "inventory_id": 1002,
-                "date_created": "2026-01-01T12:00:00.000Z"
+                "date_created": "2026-01-01T12:00:00.000Z",
+                "bulk": 1,
+                "is_retain": false,
+                "my_cost": "0.0000",
+                "sale_rate": 0,
+                "tier_quantity1": 0,
+                "tier_price1": "0.0000",
+                "tier_quantity2": 0,
+                "tier_price2": "0.0000",
+                "tier_quantity3": 0,
+                "tier_price3": "0.0000"
               },
               {
                 "item": {
@@ -612,7 +909,17 @@
                 "stock_room_id": "B",
                 "description": "",
                 "inventory_id": 1004,
-                "date_created": "2026-01-01T12:00:00.000Z"
+                "date_created": "2026-01-01T12:00:00.000Z",
+                "bulk": 1,
+                "is_retain": false,
+                "my_cost": "0.0000",
+                "sale_rate": 0,
+                "tier_quantity1": 0,
+                "tier_price1": "0.0000",
+                "tier_quantity2": 0,
+                "tier_price2": "0.0000",
+                "tier_quantity3": 0,
+                "tier_price3": "0.0000"
               },
               {
                 "item": {
@@ -630,7 +937,17 @@
                 "stock_room_id": "C",
                 "description": "",
                 "inventory_id": 1005,
-                "date_created": "2026-01-01T12:00:00.000Z"
+                "date_created": "2026-01-01T12:00:00.000Z",
+                "bulk": 1,
+                "is_retain": false,
+                "my_cost": "0.0000",
+                "sale_rate": 0,
+                "tier_quantity1": 0,
+                "tier_price1": "0.0000",
+                "tier_quantity2": 0,
+                "tier_price2": "0.0000",
+                "tier_quantity3": 0,
+                "tier_price3": "0.0000"
               }
             ]
           }
@@ -674,7 +991,17 @@
                 "is_stock_room": false,
                 "stock_room_id": "A",
                 "inventory_id": 1001,
-                "date_created": "2026-01-01T12:00:00.000Z"
+                "date_created": "2026-01-01T12:00:00.000Z",
+                "bulk": 1,
+                "is_retain": false,
+                "my_cost": "0.0000",
+                "sale_rate": 0,
+                "tier_quantity1": 0,
+                "tier_price1": "0.0000",
+                "tier_quantity2": 0,
+                "tier_price2": "0.0000",
+                "tier_quantity3": 0,
+                "tier_price3": "0.0000"
               },
               {
                 "item": {
@@ -692,7 +1019,17 @@
                 "is_stock_room": false,
                 "stock_room_id": "A",
                 "inventory_id": 1002,
-                "date_created": "2026-01-01T12:00:00.000Z"
+                "date_created": "2026-01-01T12:00:00.000Z",
+                "bulk": 1,
+                "is_retain": false,
+                "my_cost": "0.0000",
+                "sale_rate": 0,
+                "tier_quantity1": 0,
+                "tier_price1": "0.0000",
+                "tier_quantity2": 0,
+                "tier_price2": "0.0000",
+                "tier_quantity3": 0,
+                "tier_price3": "0.0000"
               },
               {
                 "item": {
@@ -710,7 +1047,17 @@
                 "stock_room_id": "B",
                 "description": "",
                 "inventory_id": 1004,
-                "date_created": "2026-01-01T12:00:00.000Z"
+                "date_created": "2026-01-01T12:00:00.000Z",
+                "bulk": 1,
+                "is_retain": false,
+                "my_cost": "0.0000",
+                "sale_rate": 0,
+                "tier_quantity1": 0,
+                "tier_price1": "0.0000",
+                "tier_quantity2": 0,
+                "tier_price2": "0.0000",
+                "tier_quantity3": 0,
+                "tier_price3": "0.0000"
               },
               {
                 "item": {
@@ -728,7 +1075,17 @@
                 "stock_room_id": "C",
                 "description": "",
                 "inventory_id": 1005,
-                "date_created": "2026-01-01T12:00:00.000Z"
+                "date_created": "2026-01-01T12:00:00.000Z",
+                "bulk": 1,
+                "is_retain": false,
+                "my_cost": "0.0000",
+                "sale_rate": 0,
+                "tier_quantity1": 0,
+                "tier_price1": "0.0000",
+                "tier_quantity2": 0,
+                "tier_price2": "0.0000",
+                "tier_quantity3": 0,
+                "tier_price3": "0.0000"
               }
             ]
           }
@@ -772,7 +1129,17 @@
                 "is_stock_room": false,
                 "stock_room_id": "A",
                 "inventory_id": 1000,
-                "date_created": "2026-01-01T12:00:00.000Z"
+                "date_created": "2026-01-01T12:00:00.000Z",
+                "bulk": 1,
+                "is_retain": false,
+                "my_cost": "0.0000",
+                "sale_rate": 0,
+                "tier_quantity1": 0,
+                "tier_price1": "0.0000",
+                "tier_quantity2": 0,
+                "tier_price2": "0.0000",
+                "tier_quantity3": 0,
+                "tier_price3": "0.0000"
               },
               {
                 "item": {
@@ -790,7 +1157,17 @@
                 "is_stock_room": false,
                 "stock_room_id": "A",
                 "inventory_id": 1001,
-                "date_created": "2026-01-01T12:00:00.000Z"
+                "date_created": "2026-01-01T12:00:00.000Z",
+                "bulk": 1,
+                "is_retain": false,
+                "my_cost": "0.0000",
+                "sale_rate": 0,
+                "tier_quantity1": 0,
+                "tier_price1": "0.0000",
+                "tier_quantity2": 0,
+                "tier_price2": "0.0000",
+                "tier_quantity3": 0,
+                "tier_price3": "0.0000"
               },
               {
                 "item": {
@@ -808,7 +1185,17 @@
                 "is_stock_room": false,
                 "stock_room_id": "A",
                 "inventory_id": 1002,
-                "date_created": "2026-01-01T12:00:00.000Z"
+                "date_created": "2026-01-01T12:00:00.000Z",
+                "bulk": 1,
+                "is_retain": false,
+                "my_cost": "0.0000",
+                "sale_rate": 0,
+                "tier_quantity1": 0,
+                "tier_price1": "0.0000",
+                "tier_quantity2": 0,
+                "tier_price2": "0.0000",
+                "tier_quantity3": 0,
+                "tier_price3": "0.0000"
               }
             ]
           }
@@ -852,7 +1239,17 @@
                 "stock_room_id": "A",
                 "description": "",
                 "inventory_id": 1003,
-                "date_created": "2026-01-01T12:00:00.000Z"
+                "date_created": "2026-01-01T12:00:00.000Z",
+                "bulk": 1,
+                "is_retain": false,
+                "my_cost": "0.0000",
+                "sale_rate": 0,
+                "tier_quantity1": 0,
+                "tier_price1": "0.0000",
+                "tier_quantity2": 0,
+                "tier_price2": "0.0000",
+                "tier_quantity3": 0,
+                "tier_price3": "0.0000"
               },
               {
                 "item": {
@@ -870,7 +1267,17 @@
                 "stock_room_id": "B",
                 "description": "",
                 "inventory_id": 1004,
-                "date_created": "2026-01-01T12:00:00.000Z"
+                "date_created": "2026-01-01T12:00:00.000Z",
+                "bulk": 1,
+                "is_retain": false,
+                "my_cost": "0.0000",
+                "sale_rate": 0,
+                "tier_quantity1": 0,
+                "tier_price1": "0.0000",
+                "tier_quantity2": 0,
+                "tier_price2": "0.0000",
+                "tier_quantity3": 0,
+                "tier_price3": "0.0000"
               },
               {
                 "item": {
@@ -888,7 +1295,17 @@
                 "stock_room_id": "C",
                 "description": "",
                 "inventory_id": 1005,
-                "date_created": "2026-01-01T12:00:00.000Z"
+                "date_created": "2026-01-01T12:00:00.000Z",
+                "bulk": 1,
+                "is_retain": false,
+                "my_cost": "0.0000",
+                "sale_rate": 0,
+                "tier_quantity1": 0,
+                "tier_price1": "0.0000",
+                "tier_quantity2": 0,
+                "tier_price2": "0.0000",
+                "tier_quantity3": 0,
+                "tier_price3": "0.0000"
               }
             ]
           }
@@ -932,7 +1349,17 @@
                 "stock_room_id": "A",
                 "description": "",
                 "inventory_id": 1003,
-                "date_created": "2026-01-01T12:00:00.000Z"
+                "date_created": "2026-01-01T12:00:00.000Z",
+                "bulk": 1,
+                "is_retain": false,
+                "my_cost": "0.0000",
+                "sale_rate": 0,
+                "tier_quantity1": 0,
+                "tier_price1": "0.0000",
+                "tier_quantity2": 0,
+                "tier_price2": "0.0000",
+                "tier_quantity3": 0,
+                "tier_price3": "0.0000"
               }
             ]
           }
@@ -976,7 +1403,17 @@
                 "stock_room_id": "B",
                 "description": "",
                 "inventory_id": 1004,
-                "date_created": "2026-01-01T12:00:00.000Z"
+                "date_created": "2026-01-01T12:00:00.000Z",
+                "bulk": 1,
+                "is_retain": false,
+                "my_cost": "0.0000",
+                "sale_rate": 0,
+                "tier_quantity1": 0,
+                "tier_price1": "0.0000",
+                "tier_quantity2": 0,
+                "tier_price2": "0.0000",
+                "tier_quantity3": 0,
+                "tier_price3": "0.0000"
               },
               {
                 "item": {
@@ -994,7 +1431,17 @@
                 "stock_room_id": "C",
                 "description": "",
                 "inventory_id": 1005,
-                "date_created": "2026-01-01T12:00:00.000Z"
+                "date_created": "2026-01-01T12:00:00.000Z",
+                "bulk": 1,
+                "is_retain": false,
+                "my_cost": "0.0000",
+                "sale_rate": 0,
+                "tier_quantity1": 0,
+                "tier_price1": "0.0000",
+                "tier_quantity2": 0,
+                "tier_price2": "0.0000",
+                "tier_quantity3": 0,
+                "tier_price3": "0.0000"
               }
             ]
           }
@@ -1038,7 +1485,17 @@
                 "is_stock_room": false,
                 "stock_room_id": "A",
                 "inventory_id": 1000,
-                "date_created": "2026-01-01T12:00:00.000Z"
+                "date_created": "2026-01-01T12:00:00.000Z",
+                "bulk": 1,
+                "is_retain": false,
+                "my_cost": "0.0000",
+                "sale_rate": 0,
+                "tier_quantity1": 0,
+                "tier_price1": "0.0000",
+                "tier_quantity2": 0,
+                "tier_price2": "0.0000",
+                "tier_quantity3": 0,
+                "tier_price3": "0.0000"
               },
               {
                 "item": {
@@ -1056,7 +1513,17 @@
                 "is_stock_room": false,
                 "stock_room_id": "A",
                 "inventory_id": 1001,
-                "date_created": "2026-01-01T12:00:00.000Z"
+                "date_created": "2026-01-01T12:00:00.000Z",
+                "bulk": 1,
+                "is_retain": false,
+                "my_cost": "0.0000",
+                "sale_rate": 0,
+                "tier_quantity1": 0,
+                "tier_price1": "0.0000",
+                "tier_quantity2": 0,
+                "tier_price2": "0.0000",
+                "tier_quantity3": 0,
+                "tier_price3": "0.0000"
               },
               {
                 "item": {
@@ -1074,7 +1541,17 @@
                 "is_stock_room": false,
                 "stock_room_id": "A",
                 "inventory_id": 1002,
-                "date_created": "2026-01-01T12:00:00.000Z"
+                "date_created": "2026-01-01T12:00:00.000Z",
+                "bulk": 1,
+                "is_retain": false,
+                "my_cost": "0.0000",
+                "sale_rate": 0,
+                "tier_quantity1": 0,
+                "tier_price1": "0.0000",
+                "tier_quantity2": 0,
+                "tier_price2": "0.0000",
+                "tier_quantity3": 0,
+                "tier_price3": "0.0000"
               }
             ]
           }
@@ -1630,12 +2107,22 @@
               "quantity": 102,
               "unit_price": "0.1500",
               "new_or_used": "N",
-              "remarks": "bin + A&B=1 / caf\u00e9 %2B",
+              "remarks": "bin + A&B=1 / café %2B",
               "description": "",
               "is_stock_room": false,
               "stock_room_id": "A",
               "inventory_id": 1000,
-              "date_created": "2026-01-01T12:00:00.000Z"
+              "date_created": "2026-01-01T12:00:00.000Z",
+              "bulk": 1,
+              "is_retain": false,
+              "my_cost": "0.0000",
+              "sale_rate": 0,
+              "tier_quantity1": 0,
+              "tier_price1": "0.0000",
+              "tier_quantity2": 0,
+              "tier_price2": "0.0000",
+              "tier_quantity3": 0,
+              "tier_price3": "0.0000"
             }
           }
         }
@@ -1670,12 +2157,22 @@
               "quantity": 102,
               "unit_price": "0.1500",
               "new_or_used": "N",
-              "remarks": "bin + A&B=1 / caf\u00e9 %2B",
+              "remarks": "bin + A&B=1 / café %2B",
               "description": "",
               "is_stock_room": false,
               "stock_room_id": "A",
               "inventory_id": 1000,
-              "date_created": "2026-01-01T12:00:00.000Z"
+              "date_created": "2026-01-01T12:00:00.000Z",
+              "bulk": 1,
+              "is_retain": false,
+              "my_cost": "0.0000",
+              "sale_rate": 0,
+              "tier_quantity1": 0,
+              "tier_price1": "0.0000",
+              "tier_quantity2": 0,
+              "tier_price2": "0.0000",
+              "tier_quantity3": 0,
+              "tier_price3": "0.0000"
             }
           }
         }
@@ -1696,7 +2193,7 @@
             "headers": {
               "content-type": "application/json"
             },
-            "body": "{\"quantity\": \"+2\", \"remarks\": \"bin + A&B=1 / caf\u00e9 %2B\"}"
+            "body": "{\"quantity\": \"+2\", \"remarks\": \"bin + A&B=1 / café %2B\"}"
           },
           "expect": {
             "status": 200,
@@ -1712,12 +2209,22 @@
               "quantity": 102,
               "unit_price": "0.1500",
               "new_or_used": "N",
-              "remarks": "bin + A&B=1 / caf\u00e9 %2B",
+              "remarks": "bin + A&B=1 / café %2B",
               "description": "",
               "is_stock_room": false,
               "stock_room_id": "A",
               "inventory_id": 1000,
-              "date_created": "2026-01-01T12:00:00.000Z"
+              "date_created": "2026-01-01T12:00:00.000Z",
+              "bulk": 1,
+              "is_retain": false,
+              "my_cost": "0.0000",
+              "sale_rate": 0,
+              "tier_quantity1": 0,
+              "tier_price1": "0.0000",
+              "tier_quantity2": 0,
+              "tier_price2": "0.0000",
+              "tier_quantity3": 0,
+              "tier_price3": "0.0000"
             }
           }
         }
@@ -1754,12 +2261,22 @@
               "quantity": 102,
               "unit_price": "0.1500",
               "new_or_used": "N",
-              "remarks": "bin + A&B=1 / caf\u00e9 %2B",
+              "remarks": "bin + A&B=1 / café %2B",
               "description": "",
               "is_stock_room": false,
               "stock_room_id": "A",
               "inventory_id": 1000,
-              "date_created": "2026-01-01T12:00:00.000Z"
+              "date_created": "2026-01-01T12:00:00.000Z",
+              "bulk": 1,
+              "is_retain": false,
+              "my_cost": "0.0000",
+              "sale_rate": 0,
+              "tier_quantity1": 0,
+              "tier_price1": "0.0000",
+              "tier_quantity2": 0,
+              "tier_price2": "0.0000",
+              "tier_quantity3": 0,
+              "tier_price3": "0.0000"
             }
           }
         }
@@ -1801,7 +2318,17 @@
               "is_stock_room": false,
               "stock_room_id": "A",
               "inventory_id": 1000,
-              "date_created": "2026-01-01T12:00:00.000Z"
+              "date_created": "2026-01-01T12:00:00.000Z",
+              "bulk": 1,
+              "is_retain": false,
+              "my_cost": "0.0000",
+              "sale_rate": 0,
+              "tier_quantity1": 0,
+              "tier_price1": "0.0000",
+              "tier_quantity2": 0,
+              "tier_price2": "0.0000",
+              "tier_quantity3": 0,
+              "tier_price3": "0.0000"
             }
           }
         }
@@ -1843,7 +2370,17 @@
               "is_stock_room": false,
               "stock_room_id": "A",
               "inventory_id": 1000,
-              "date_created": "2026-01-01T12:00:00.000Z"
+              "date_created": "2026-01-01T12:00:00.000Z",
+              "bulk": 1,
+              "is_retain": false,
+              "my_cost": "0.0000",
+              "sale_rate": 0,
+              "tier_quantity1": 0,
+              "tier_price1": "0.0000",
+              "tier_quantity2": 0,
+              "tier_price2": "0.0000",
+              "tier_quantity3": 0,
+              "tier_price3": "0.0000"
             }
           }
         }
@@ -1885,7 +2422,17 @@
               "is_stock_room": false,
               "stock_room_id": "A",
               "inventory_id": 1000,
-              "date_created": "2026-01-01T12:00:00.000Z"
+              "date_created": "2026-01-01T12:00:00.000Z",
+              "bulk": 1,
+              "is_retain": false,
+              "my_cost": "0.0000",
+              "sale_rate": 0,
+              "tier_quantity1": 0,
+              "tier_price1": "0.0000",
+              "tier_quantity2": 0,
+              "tier_price2": "0.0000",
+              "tier_quantity3": 0,
+              "tier_price3": "0.0000"
             }
           }
         }
@@ -1927,7 +2474,17 @@
               "is_stock_room": false,
               "stock_room_id": "A",
               "inventory_id": 1000,
-              "date_created": "2026-01-01T12:00:00.000Z"
+              "date_created": "2026-01-01T12:00:00.000Z",
+              "bulk": 1,
+              "is_retain": false,
+              "my_cost": "0.0000",
+              "sale_rate": 0,
+              "tier_quantity1": 0,
+              "tier_price1": "0.0000",
+              "tier_quantity2": 0,
+              "tier_price2": "0.0000",
+              "tier_quantity3": 0,
+              "tier_price3": "0.0000"
             }
           }
         }
@@ -1969,7 +2526,17 @@
               "is_stock_room": false,
               "stock_room_id": "A",
               "inventory_id": 1000,
-              "date_created": "2026-01-01T12:00:00.000Z"
+              "date_created": "2026-01-01T12:00:00.000Z",
+              "bulk": 1,
+              "is_retain": false,
+              "my_cost": "0.0000",
+              "sale_rate": 0,
+              "tier_quantity1": 0,
+              "tier_price1": "0.0000",
+              "tier_quantity2": 0,
+              "tier_price2": "0.0000",
+              "tier_quantity3": 0,
+              "tier_price3": "0.0000"
             }
           }
         }
@@ -2197,7 +2764,17 @@
               "is_stock_room": false,
               "stock_room_id": "A",
               "inventory_id": 1000,
-              "date_created": "2026-01-01T12:00:00.000Z"
+              "date_created": "2026-01-01T12:00:00.000Z",
+              "bulk": 1,
+              "is_retain": false,
+              "my_cost": "0.0000",
+              "sale_rate": 0,
+              "tier_quantity1": 0,
+              "tier_price1": "0.0000",
+              "tier_quantity2": 0,
+              "tier_price2": "0.0000",
+              "tier_quantity3": 0,
+              "tier_price3": "0.0000"
             }
           }
         }
@@ -2255,7 +2832,17 @@
               "is_stock_room": false,
               "stock_room_id": "A",
               "inventory_id": 1000,
-              "date_created": "2026-01-01T12:00:00.000Z"
+              "date_created": "2026-01-01T12:00:00.000Z",
+              "bulk": 1,
+              "is_retain": false,
+              "my_cost": "0.0000",
+              "sale_rate": 0,
+              "tier_quantity1": 0,
+              "tier_price1": "0.0000",
+              "tier_quantity2": 0,
+              "tier_price2": "0.0000",
+              "tier_quantity3": 0,
+              "tier_price3": "0.0000"
             }
           }
         }
@@ -2376,7 +2963,17 @@
                 "is_stock_room": false,
                 "stock_room_id": "A",
                 "inventory_id": 1000,
-                "date_created": "2026-01-01T12:00:00.000Z"
+                "date_created": "2026-01-01T12:00:00.000Z",
+                "bulk": 1,
+                "is_retain": false,
+                "my_cost": "0.0000",
+                "sale_rate": 0,
+                "tier_quantity1": 0,
+                "tier_price1": "0.0000",
+                "tier_quantity2": 0,
+                "tier_price2": "0.0000",
+                "tier_quantity3": 0,
+                "tier_price3": "0.0000"
               },
               {
                 "item": {
@@ -2394,7 +2991,17 @@
                 "is_stock_room": false,
                 "stock_room_id": "A",
                 "inventory_id": 1001,
-                "date_created": "2026-01-01T12:00:00.000Z"
+                "date_created": "2026-01-01T12:00:00.000Z",
+                "bulk": 1,
+                "is_retain": false,
+                "my_cost": "0.0000",
+                "sale_rate": 0,
+                "tier_quantity1": 0,
+                "tier_price1": "0.0000",
+                "tier_quantity2": 0,
+                "tier_price2": "0.0000",
+                "tier_quantity3": 0,
+                "tier_price3": "0.0000"
               },
               {
                 "item": {
@@ -2412,7 +3019,17 @@
                 "is_stock_room": false,
                 "stock_room_id": "A",
                 "inventory_id": 1002,
-                "date_created": "2026-01-01T12:00:00.000Z"
+                "date_created": "2026-01-01T12:00:00.000Z",
+                "bulk": 1,
+                "is_retain": false,
+                "my_cost": "0.0000",
+                "sale_rate": 0,
+                "tier_quantity1": 0,
+                "tier_price1": "0.0000",
+                "tier_quantity2": 0,
+                "tier_price2": "0.0000",
+                "tier_quantity3": 0,
+                "tier_price3": "0.0000"
               },
               {
                 "item": {
@@ -2430,7 +3047,17 @@
                 "stock_room_id": "A",
                 "description": "",
                 "inventory_id": 1003,
-                "date_created": "2026-01-01T12:00:00.000Z"
+                "date_created": "2026-01-01T12:00:00.000Z",
+                "bulk": 1,
+                "is_retain": false,
+                "my_cost": "0.0000",
+                "sale_rate": 0,
+                "tier_quantity1": 0,
+                "tier_price1": "0.0000",
+                "tier_quantity2": 0,
+                "tier_price2": "0.0000",
+                "tier_quantity3": 0,
+                "tier_price3": "0.0000"
               },
               {
                 "item": {
@@ -2448,7 +3075,17 @@
                 "stock_room_id": "B",
                 "description": "",
                 "inventory_id": 1004,
-                "date_created": "2026-01-01T12:00:00.000Z"
+                "date_created": "2026-01-01T12:00:00.000Z",
+                "bulk": 1,
+                "is_retain": false,
+                "my_cost": "0.0000",
+                "sale_rate": 0,
+                "tier_quantity1": 0,
+                "tier_price1": "0.0000",
+                "tier_quantity2": 0,
+                "tier_price2": "0.0000",
+                "tier_quantity3": 0,
+                "tier_price3": "0.0000"
               },
               {
                 "item": {
@@ -2466,7 +3103,17 @@
                 "stock_room_id": "C",
                 "description": "",
                 "inventory_id": 1005,
-                "date_created": "2026-01-01T12:00:00.000Z"
+                "date_created": "2026-01-01T12:00:00.000Z",
+                "bulk": 1,
+                "is_retain": false,
+                "my_cost": "0.0000",
+                "sale_rate": 0,
+                "tier_quantity1": 0,
+                "tier_price1": "0.0000",
+                "tier_quantity2": 0,
+                "tier_price2": "0.0000",
+                "tier_quantity3": 0,
+                "tier_price3": "0.0000"
               }
             ]
           }
@@ -2509,7 +3156,17 @@
               "is_stock_room": false,
               "stock_room_id": "A",
               "inventory_id": 1000,
-              "date_created": "2026-01-01T12:00:00.000Z"
+              "date_created": "2026-01-01T12:00:00.000Z",
+              "bulk": 1,
+              "is_retain": false,
+              "my_cost": "0.0000",
+              "sale_rate": 0,
+              "tier_quantity1": 0,
+              "tier_price1": "0.0000",
+              "tier_quantity2": 0,
+              "tier_price2": "0.0000",
+              "tier_quantity3": 0,
+              "tier_price3": "0.0000"
             }
           }
         },
@@ -2541,7 +3198,17 @@
               "is_stock_room": false,
               "stock_room_id": "A",
               "inventory_id": 1000,
-              "date_created": "2026-01-01T12:00:00.000Z"
+              "date_created": "2026-01-01T12:00:00.000Z",
+              "bulk": 1,
+              "is_retain": false,
+              "my_cost": "0.0000",
+              "sale_rate": 0,
+              "tier_quantity1": 0,
+              "tier_price1": "0.0000",
+              "tier_quantity2": 0,
+              "tier_price2": "0.0000",
+              "tier_quantity3": 0,
+              "tier_price3": "0.0000"
             }
           }
         }
@@ -2583,7 +3250,17 @@
               "is_stock_room": false,
               "stock_room_id": "A",
               "inventory_id": 1000,
-              "date_created": "2026-01-01T12:00:00.000Z"
+              "date_created": "2026-01-01T12:00:00.000Z",
+              "bulk": 1,
+              "is_retain": false,
+              "my_cost": "0.0000",
+              "sale_rate": 0,
+              "tier_quantity1": 0,
+              "tier_price1": "0.0000",
+              "tier_quantity2": 0,
+              "tier_price2": "0.0000",
+              "tier_quantity3": 0,
+              "tier_price3": "0.0000"
             }
           }
         }
@@ -2640,7 +3317,17 @@
               "is_stock_room": false,
               "stock_room_id": "A",
               "inventory_id": 1000,
-              "date_created": "2026-01-01T12:00:00.000Z"
+              "date_created": "2026-01-01T12:00:00.000Z",
+              "bulk": 1,
+              "is_retain": false,
+              "my_cost": "0.0000",
+              "sale_rate": 0,
+              "tier_quantity1": 0,
+              "tier_price1": "0.0000",
+              "tier_quantity2": 0,
+              "tier_price2": "0.0000",
+              "tier_quantity3": 0,
+              "tier_price3": "0.0000"
             }
           }
         }
@@ -2832,7 +3519,17 @@
               "is_stock_room": false,
               "stock_room_id": "A",
               "inventory_id": 1000,
-              "date_created": "2026-01-01T12:00:00.000Z"
+              "date_created": "2026-01-01T12:00:00.000Z",
+              "bulk": 1,
+              "is_retain": false,
+              "my_cost": "0.0000",
+              "sale_rate": 0,
+              "tier_quantity1": 0,
+              "tier_price1": "0.0000",
+              "tier_quantity2": 0,
+              "tier_price2": "0.0000",
+              "tier_quantity3": 0,
+              "tier_price3": "0.0000"
             }
           }
         }
