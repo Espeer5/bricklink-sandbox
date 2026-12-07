@@ -77,8 +77,14 @@ Timestamps accept UTC or an explicit offset and normalize to UTC with three frac
 | `description`, `remarks` | Strings | Empty strings |
 | `is_stock_room` | Boolean | `false` |
 | `stock_room_id` | `A`, `B`, or `C` | `A` |
+| `completeness` | `C`, `B`, or `S` | Required when `item.type` is `SET`; otherwise omitted |
+| `bulk` | Integer, 1 through 1,000,000,000 | `1` |
+| `is_retain` | Boolean | `false` |
+| `my_cost`, `tier_price1`..`3` | Decimal strings, same rule as `unit_price` | `"0.0000"` |
+| `sale_rate` | Integer, 0 through 99 | `0` |
+| `tier_quantity1`..`3` | Integers, 0 through 1,000,000,000 | `0` |
 
-This is the existing simulator inventory subset, not the full BrickLink schema. Prices normalize upward to four decimal places under the documented simulator rounding interpretation. Lot quantities are **current opening stock**, not stock before historical orders.
+This is the simulator's inventory subset, not the full BrickLink schema; sale terms are stored and returned but not applied. Prices normalize upward to four decimal places under the documented simulator rounding interpretation. Lot quantities are **current opening stock**, not stock before historical orders.
 
 ## Historical order entries
 

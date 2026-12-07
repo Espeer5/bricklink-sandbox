@@ -107,7 +107,7 @@ curl -X POST http://127.0.0.1:8000/__mock/reset
 
 Responses use a `meta`/`data` JSON envelope. Unknown routes return HTTP 404; unsupported methods on recognized marketplace routes return 405. Unsupported list filters and unknown inventory create/update fields are rejected. Order updates ignore non-writable fields as the current manual specifies. Request bodies support the documented raw URL-encoded JSON form. Plain JSON and a form-encoded `data` wrapper are also accepted as local extensions. Malformed JSON/encoding returns `INVALID_REQUEST_BODY`; unsupported media types return 415.
 
-Inventory creation requires `item.no`, `item.type`, `color_id`, `quantity`, `unit_price` (a decimal string), and `new_or_used` (`N` or `U`). Optional fields: `item.name`, `item.category_id`, `description`, `remarks`, `is_stock_room`, and `stock_room_id` (`A`, `B`, or `C`). Catalog membership is permissive by default. An optional strict catalog fixture validates the exact item/color and category on creation, without overwriting supplied names or merchant facts.
+Inventory creation requires `item.no`, `item.type`, `color_id`, `quantity`, `unit_price` (a decimal string), and `new_or_used` (`N` or `U`). Optional fields: `item.name`, `item.category_id`, `description`, `remarks`, `is_stock_room`, and `stock_room_id` (`A`, `B`, or `C`). It also accepts the rest of the documented create list, stores it, and returns it: `completeness` (`C`, `B`, or `S`; required for a `SET`), `bulk`, `is_retain`, `my_cost`, `sale_rate`, and `tier_quantity1`–`3` with `tier_price1`–`3`. These terms are not applied to orders. Catalog membership is permissive by default. An optional strict catalog fixture validates the exact item/color and category on creation, without overwriting supplied names or merchant facts.
 
 Quantity updates use signed delta strings, not absolute values:
 
@@ -127,7 +127,7 @@ For rich buyers, addresses, shipping, payments, multi-currency amounts, and retr
 The initial scope prioritizes inventory and order ingestion. The following are **not implemented**:
 
 - Live credential registration, token issuance, TLS serving, or verified production OAuth window/quota policy. Optional strict dummy OAuth and exact peer-IP validation are supported.
-- Bulk inventory creation, consolidation, retain behavior, tier pricing, or the full inventory schema.
+- Creating several lots in one request, consolidation, or the effects of `bulk`, `is_retain`, `sale_rate` and tier pricing (the fields are stored and returned only). `bind_id`, `color_name` and `my_weight` are not modeled.
 - Automatic shipping rates, jurisdictional tax calculations, FX conversion, account-specific payment settings, and complete production lifecycle parity. Explicit charges/tax amounts, currency labels, documented updates, and mock cancellation/refund/restocking are supported.
 - Price guides, exploded/filtered subset representations, feedback and notifications/webhooks. Fixture-backed catalog reads and deterministic fault injection are supported; see [validation guide](docs/validation.md).
 - Runtime state persistence/export or production-identical validation/status transitions. Authored startup fixtures and fixed-clock replay are supported; these are not runtime snapshots.

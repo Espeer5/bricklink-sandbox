@@ -146,7 +146,7 @@ enum Step {
         seconds: u64,
     },
     CreateInventory {
-        inventory: InventoryInput,
+        inventory: Box<InventoryInput>,
     },
     UpdateInventory {
         inventory_id: u64,
@@ -210,7 +210,7 @@ impl Step {
             Some("create_inventory") => {
                 let input: Create = fields(value, &path)?;
                 Ok(Self::CreateInventory {
-                    inventory: input.inventory,
+                    inventory: Box::new(input.inventory),
                 })
             }
             Some("update_inventory") => {
@@ -299,6 +299,9 @@ fn validate_inventory(input: &InventoryInput, path: &str) -> Result<(), FixtureE
             "Expected A, B, or C",
         ));
     }
+    input
+        .check_terms()
+        .map_err(|(field, message)| error(format!("{path}.{field}"), message))?;
     Ok(())
 }
 

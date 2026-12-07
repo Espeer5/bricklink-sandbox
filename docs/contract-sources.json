@@ -34,7 +34,7 @@
     "create-inventory": {
       "url": "https://www.bricklink.com/v3/api.page?page=create-inventory",
       "component": "sn",
-      "findings": "POST inventory resource; method table includes trailing slash, example omits it; returns created inventory. Lists more writable fields than the simulator supports."
+      "findings": "POST inventory resource; method table includes trailing slash, example omits it; returns created inventory. Field list: item.no, item.type, color_id, quantity, unit_price, new_or_used, completeness (only when item.type is set), description, remarks, bulk, is_retain, is_stock_room, stock_room_id (only when is_stock_room is true), my_cost, sale_rate, tier_quantity1-3, tier_price1-3; all six tier values must be entered to set tier prices. This page and the inventory resource table were re-read on 2026-12-07 from the public bundle (sha256 bdac0ad119f01e8457bef5f11ce4bf8a272f15e39026731cd120a05b7f382c56); other sources were not re-read then."
     },
     "update-inventory": {
       "url": "https://www.bricklink.com/v3/api.page?page=update-inventory",
@@ -64,7 +64,7 @@
     "resource-representations-inventory": {
       "url": "https://www.bricklink.com/v3/api.page?page=resource-representations-inventory",
       "component": "Ut",
-      "findings": "Inventory field types, condition and stockroom values, fixed-point price, and is_retain sold-out meaning. Requiredness, defaults, null handling, and zero-quantity write effects are not fully specified. Example categoryID conflicts with schema category_id."
+      "findings": "Inventory field types, condition and stockroom values, fixed-point price, and is_retain sold-out meaning. completeness C/B/S valid only for SET; bulk integer; sale_rate integer below 100; tier quantities integers with 0 for no tier; my_cost and tier prices fixed-point. Requiredness, defaults, null handling, and zero-quantity write effects are not fully specified. Example categoryID conflicts with schema category_id."
     },
     "resource-representations-order": {
       "url": "https://www.bricklink.com/v3/api.page?page=resource-representations-order",
